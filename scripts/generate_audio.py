@@ -1,0 +1,2 @@
+import json from pathlib import Path import edge_tts import asyncio async def generate(): with open('scripts/hook.json', 'r') as f: data = json.load(f) script text = f"{data.get('hook', '')} {data.get('body', '')}" communicate = edge_tts.Communicate(script_ text, 'en-US-AvaNeural') await communicate.save('build/voiceover.mp3') with open('build/captions.srt', 'w') as f: f.write(f"1\n00:00:00,000 --> 00:00:10,000
+{script_text}") if name == 'main': asyncio.run(generate())
