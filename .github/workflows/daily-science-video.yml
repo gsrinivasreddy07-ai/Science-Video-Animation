@@ -1,6 +1,7 @@
 name: Daily Science Video
 
 on:
+workflow_dispatch:
 schedule:
 - cron: '30 3 * * *'
 workflow_dispatch:
